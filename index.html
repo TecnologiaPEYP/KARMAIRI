@@ -139,6 +139,30 @@ button.boton{cursor:pointer;padding:0}
   font:italic 500 26px "Cormorant Garamond",Georgia,serif;
 }
 .selector-caja .boton{margin-top:0;width:190px}
+.selector-caja .boton b{font-weight:500}
+.selector-paso{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+.selector-paso[hidden]{display:none}
+.selector-titulo small{
+  display:block;
+  margin-top:4px;
+  font-size:17px;
+  opacity:.75;
+}
+.selector-volver{
+  margin-top:4px;
+  border:0;
+  background:none;
+  color:#f7eee4;
+  font:italic 500 15px "Cormorant Garamond",Georgia,serif;
+  cursor:pointer;
+  opacity:.75;
+}
+.selector-volver:hover{opacity:1}
 .selector-cerrar{
   position:absolute;
   top:8px;
@@ -173,13 +197,21 @@ button.boton{cursor:pointer;padding:0}
 <div class="selector" id="selectorMenu" role="dialog" aria-modal="true" aria-labelledby="selectorTitulo" hidden>
   <div class="selector-caja">
     <button class="selector-cerrar" type="button" id="cerrarMenu" aria-label="Cerrar">×</button>
-    <div class="selector-titulo" id="selectorTitulo">¿Qué menú deseas ver?</div>
-    <a class="boton" href="Menu%20de%20dia%20(12)%20-%20liviano.pdf" target="_blank" rel="noopener noreferrer">
-      Menú de día <span>→</span>
-    </a>
-    <a class="boton" href="Menu%20de%20noche12-%20liviano.pdf" target="_blank" rel="noopener noreferrer">
-      Menú de noche <span>→</span>
-    </a>
+    <div class="selector-paso" id="pasoIdioma">
+      <div class="selector-titulo" id="selectorTitulo">Elige tu idioma<small>Choose your language</small></div>
+      <button class="boton" type="button" data-idioma="es">Español <span>→</span></button>
+      <button class="boton" type="button" data-idioma="en">English <span>→</span></button>
+    </div>
+    <div class="selector-paso" id="pasoMenu" hidden>
+      <div class="selector-titulo" id="tituloMenu">¿Qué menú deseas ver?</div>
+      <a class="boton" id="menuDia" href="menus/dia-es.pdf" target="_blank" rel="noopener noreferrer">
+        <b>Menú de día</b> <span>→</span>
+      </a>
+      <a class="boton" id="menuNoche" href="menus/noche-es.pdf" target="_blank" rel="noopener noreferrer">
+        <b>Menú de noche</b> <span>→</span>
+      </a>
+      <button class="selector-volver" type="button" id="volverIdioma">← Idioma / Language</button>
+    </div>
   </div>
 </div>
 <script>
@@ -191,7 +223,30 @@ button.boton{cursor:pointer;padding:0}
   document.body.insertBefore(fondoPc,document.body.firstChild);
 
   var selector=document.getElementById('selectorMenu');
-  function abrir(){selector.hidden=false}
+  var pasoIdioma=document.getElementById('pasoIdioma');
+  var pasoMenu=document.getElementById('pasoMenu');
+  var textos={
+    es:{titulo:'¿Qué menú deseas ver?',dia:'Menú de día',noche:'Menú de noche'},
+    en:{titulo:'Which menu would you like to see?',dia:'Day menu',noche:'Night menu'}
+  };
+  function elegirIdioma(idioma){
+    var t=textos[idioma];
+    document.getElementById('tituloMenu').textContent=t.titulo;
+    var dia=document.getElementById('menuDia');
+    var noche=document.getElementById('menuNoche');
+    dia.querySelector('b').textContent=t.dia;
+    noche.querySelector('b').textContent=t.noche;
+    dia.href='menus/dia-'+idioma+'.pdf';
+    noche.href='menus/noche-'+idioma+'.pdf';
+    pasoIdioma.hidden=true;
+    pasoMenu.hidden=false;
+  }
+  function verIdiomas(){pasoMenu.hidden=true;pasoIdioma.hidden=false}
+  selector.querySelectorAll('[data-idioma]').forEach(function(b){
+    b.addEventListener('click',function(){elegirIdioma(b.getAttribute('data-idioma'))});
+  });
+  document.getElementById('volverIdioma').addEventListener('click',verIdiomas);
+  function abrir(){verIdiomas();selector.hidden=false}
   function cerrar(){selector.hidden=true}
   document.getElementById('abrirMenu').addEventListener('click',abrir);
   document.getElementById('cerrarMenu').addEventListener('click',cerrar);
