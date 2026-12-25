@@ -227,10 +227,13 @@ html[lang="en"] .titulo em{font-size:36px}
   var selector=document.getElementById('selectorMenu');
   var textos={
     es:{caribe:'Caribe,',lema:'del mar a tu mesa',explora:'Explora el menú',ubicacion:'CENTRO HISTÓRICO · CARTAGENA DE INDIAS',
-        pregunta:'¿Qué menú deseas ver?',dia:'Menú de día',noche:'Menú de noche',cerrar:'Cerrar'},
+        pregunta:'¿Qué menú deseas ver?',dia:'Menú de día',noche:'Menú de noche',navidad:'Menú especial Noche Buena',cerrar:'Cerrar'},
     en:{caribe:'Caribbean,',lema:'from the sea to your table',explora:'Explore the menu',ubicacion:'HISTORIC CENTER · CARTAGENA DE INDIAS',
-        pregunta:'Which menu would you like to see?',dia:'Day menu',noche:'Night menu',cerrar:'Close'}
+        pregunta:'Which menu would you like to see?',dia:'Day menu',noche:'Night menu',navidad:'Christmas Eve special menu',cerrar:'Close'}
   };
+  // Noche Buena: del 24/12 hasta las 3:00 a. m. del 25/12 (hora de Colombia) el menú de noche es el especial de Navidad (solo en español).
+  var co=new Date(Date.now()-5*3600*1000);
+  var esNavidad=co.getUTCMonth()===11&&(co.getUTCDate()===24||(co.getUTCDate()===25&&co.getUTCHours()<3));
   var idioma='es';
   try{idioma=localStorage.getItem('karmairi_idioma')||''}catch(e){}
   if(!textos[idioma])idioma=/^es/i.test(navigator.language||'es')?'es':'en';
@@ -246,7 +249,8 @@ html[lang="en"] .titulo em{font-size:36px}
     });
     document.getElementById('cerrarMenu').setAttribute('aria-label',t.cerrar);
     document.getElementById('menuDia').href='menus/dia-'+idioma+'.pdf';
-    document.getElementById('menuNoche').href='menus/noche-'+idioma+'.pdf';
+    document.getElementById('menuNoche').href=esNavidad?'menus/navidad-es.pdf':'menus/noche-'+idioma+'.pdf';
+    if(esNavidad)document.querySelector('#menuNoche b').textContent=t.navidad;
     try{localStorage.setItem('karmairi_idioma',idioma)}catch(e){}
   }
   aplicarIdioma(idioma);
