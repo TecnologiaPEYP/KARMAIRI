@@ -208,10 +208,10 @@ html[lang="en"] .titulo em{font-size:36px}
   <div class="selector-caja">
     <button class="selector-cerrar" type="button" id="cerrarMenu" aria-label="Cerrar">×</button>
     <div class="selector-titulo" id="selectorTitulo" data-t="pregunta">¿Qué menú deseas ver?</div>
-    <a class="boton" id="menuDia" href="menus/dia-es.pdf?v=20261229" target="_blank" rel="noopener noreferrer">
+    <a class="boton" id="menuDia" href="menus/dia-es.pdf?v=20261229b" target="_blank" rel="noopener noreferrer">
       <b data-t="dia">Menú de día</b> <span>→</span>
     </a>
-    <a class="boton" id="menuNoche" href="menus/noche-es.pdf?v=20261229" target="_blank" rel="noopener noreferrer">
+    <a class="boton" id="menuNoche" href="menus/noche-es.pdf?v=20261229b" target="_blank" rel="noopener noreferrer">
       <b data-t="noche">Menú de noche</b> <span>→</span>
     </a>
   </div>
@@ -235,7 +235,7 @@ html[lang="en"] .titulo em{font-size:36px}
   var co=new Date(Date.now()-5*3600*1000);
   var esNavidad=co.getUTCMonth()===11&&(co.getUTCDate()===24||(co.getUTCDate()===25&&co.getUTCHours()<3));
   // Versión de los PDF: cambiarla al actualizar un menú obliga a los celulares y tablets a bajar el nuevo.
-  var version='?v=20261229';
+  var version='?v=20261229b';
   var idioma='es';
   try{idioma=localStorage.getItem('karmairi_idioma')||''}catch(e){}
   if(!textos[idioma])idioma=/^es/i.test(navigator.language||'es')?'es':'en';
@@ -259,7 +259,19 @@ html[lang="en"] .titulo em{font-size:36px}
   document.querySelectorAll('.idioma button').forEach(function(el){
     el.addEventListener('click',function(){aplicarIdioma(el.getAttribute('data-lang'))});
   });
-  function abrir(){selector.hidden=false}
+  // Al abrir el selector se empieza a bajar el menú de la hora (noche desde las 6 p. m.), para que abra más rápido.
+  var precargados={};
+  function precargar(){
+    if(navigator.connection&&navigator.connection.saveData)return;
+    var hora=co.getUTCHours();
+    var url=document.getElementById(hora>=18||hora<4?'menuNoche':'menuDia').href;
+    if(precargados[url])return;
+    precargados[url]=true;
+    var l=document.createElement('link');
+    l.rel='prefetch';l.href=url;
+    document.head.appendChild(l);
+  }
+  function abrir(){selector.hidden=false;precargar()}
   function cerrar(){selector.hidden=true}
   document.getElementById('abrirMenu').addEventListener('click',abrir);
   document.getElementById('cerrarMenu').addEventListener('click',cerrar);
