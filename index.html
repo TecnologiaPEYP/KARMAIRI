@@ -208,10 +208,10 @@ html[lang="en"] .titulo em{font-size:36px}
   <div class="selector-caja">
     <button class="selector-cerrar" type="button" id="cerrarMenu" aria-label="Cerrar">×</button>
     <div class="selector-titulo" id="selectorTitulo" data-t="pregunta">¿Qué menú deseas ver?</div>
-    <a class="boton" id="menuDia" href="menus/dia-es.pdf?v=20261229b" target="_blank" rel="noopener noreferrer">
+    <a class="boton" id="menuDia" href="menu.html?m=dia-es" target="_blank" rel="noopener noreferrer">
       <b data-t="dia">Menú de día</b> <span>→</span>
     </a>
-    <a class="boton" id="menuNoche" href="menus/noche-es.pdf?v=20261229b" target="_blank" rel="noopener noreferrer">
+    <a class="boton" id="menuNoche" href="menu.html?m=noche-es" target="_blank" rel="noopener noreferrer">
       <b data-t="noche">Menú de noche</b> <span>→</span>
     </a>
   </div>
@@ -234,8 +234,8 @@ html[lang="en"] .titulo em{font-size:36px}
   // Noche Buena: del 24/12 hasta las 3:00 a. m. del 25/12 (hora de Colombia) el menú de noche es el especial de Navidad (solo en español).
   var co=new Date(Date.now()-5*3600*1000);
   var esNavidad=co.getUTCMonth()===11&&(co.getUTCDate()===24||(co.getUTCDate()===25&&co.getUTCHours()<3));
-  // Versión de los PDF: cambiarla al actualizar un menú obliga a los celulares y tablets a bajar el nuevo.
-  var version='?v=20261229b';
+  // Versión de los menús: al actualizar uno, cambiarla aquí y en menu.html para que todos bajen el nuevo.
+  var version='?v=20261229c';
   var idioma='es';
   try{idioma=localStorage.getItem('karmairi_idioma')||''}catch(e){}
   if(!textos[idioma])idioma=/^es/i.test(navigator.language||'es')?'es':'en';
@@ -250,8 +250,8 @@ html[lang="en"] .titulo em{font-size:36px}
       el.setAttribute('aria-pressed',activo);
     });
     document.getElementById('cerrarMenu').setAttribute('aria-label',t.cerrar);
-    document.getElementById('menuDia').href='menus/dia-'+idioma+'.pdf'+version;
-    document.getElementById('menuNoche').href=(esNavidad?'menus/navidad-es.pdf':'menus/noche-'+idioma+'.pdf')+version;
+    document.getElementById('menuDia').href='menu.html?m=dia-'+idioma;
+    document.getElementById('menuNoche').href=esNavidad?'menus/navidad-es.pdf'+version:'menu.html?m=noche-'+idioma;
     if(esNavidad)document.querySelector('#menuNoche b').textContent=t.navidad;
     try{localStorage.setItem('karmairi_idioma',idioma)}catch(e){}
   }
@@ -259,17 +259,15 @@ html[lang="en"] .titulo em{font-size:36px}
   document.querySelectorAll('.idioma button').forEach(function(el){
     el.addEventListener('click',function(){aplicarIdioma(el.getAttribute('data-lang'))});
   });
-  // Al abrir el selector se empieza a bajar el menú de la hora (noche desde las 6 p. m.), para que abra más rápido.
+  // Al abrir el selector se bajan las portadas de los dos menús (unos 30 KB cada una), para que abran de inmediato.
   var precargados={};
   function precargar(){
-    if(navigator.connection&&navigator.connection.saveData)return;
-    var hora=co.getUTCHours();
-    var url=document.getElementById(hora>=18||hora<4?'menuNoche':'menuDia').href;
-    if(precargados[url])return;
-    precargados[url]=true;
-    var l=document.createElement('link');
-    l.rel='prefetch';l.href=url;
-    document.head.appendChild(l);
+    ['dia-','noche-'].forEach(function(m){
+      var url='menus/paginas/'+m+idioma+'/01.webp'+version;
+      if(precargados[url])return;
+      precargados[url]=new Image();
+      precargados[url].src=url;
+    });
   }
   function abrir(){selector.hidden=false;precargar()}
   function cerrar(){selector.hidden=true}

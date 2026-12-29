@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>KarMaiRí · Menú</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2b1712;font-family:Georgia,'Times New Roman',serif;color:#f3e7cf}
+#paginas{max-width:900px;margin:0 auto}
+#paginas img{display:block;width:100%;height:auto;aspect-ratio:1275/1650;background:#4a2a21}
+nav{position:fixed;left:12px;top:12px;z-index:2}
+a{color:#f3e7cf}
+nav a{display:block;padding:10px 16px;border-radius:999px;background:rgba(43,23,18,.82);text-decoration:none;font-size:15px}
+footer{padding:22px;text-align:center;font-size:15px}
+</style>
+</head>
+<body>
+<nav><a href="./" id="volver">← Volver</a></nav>
+<main id="paginas"></main>
+<footer><a id="pdf" href="menus/dia-es.pdf">Abrir en PDF</a></footer>
+<script>
+// Muestra el menú por páginas (imágenes de menus/paginas, hechas con herramientas/generar_paginas.py).
+// Las primeras salen de una y las demás bajan en orden mientras el cliente lee.
+// @author Luis Abel Herrera Arrieta - Área de Tecnología e IA, PEYP
+(function(){
+  var version='?v=20261229c';
+  var menus={'dia-es':29,'dia-en':29,'noche-es':28,'noche-en':28};
+  var menu=new URLSearchParams(location.search).get('m');
+  if(!Object.prototype.hasOwnProperty.call(menus,menu))menu='dia-es';
+  var ingles=/-en$/.test(menu);
+  document.documentElement.lang=ingles?'en':'es';
+  document.title='KarMaiRí · '+(ingles?(menu==='dia-en'?'Day menu':'Night menu'):(menu==='dia-es'?'Menú de día':'Menú de noche'));
+  document.getElementById('volver').textContent=ingles?'← Back':'← Volver';
+  var pdf=document.getElementById('pdf');
+  pdf.textContent=ingles?'Open as PDF':'Abrir en PDF';
+  pdf.href='menus/'+menu+'.pdf'+version;
+  var caja=document.getElementById('paginas'),fotos=[];
+  for(var i=1;i<=menus[menu];i++){
+    var f=document.createElement('img');
+    f.width=1275;f.height=1650;f.decoding='async';
+    f.alt=(ingles?'Menu page ':'Página del menú ')+i;
+    f.loading=i<=2?'eager':'lazy';
+    if(i===1)f.setAttribute('fetchpriority','high');
+    f.src='menus/paginas/'+menu+'/'+(i<10?'0':'')+i+'.webp'+version;
+    caja.appendChild(f);fotos.push(f);
+  }
+  // Una por una, para no llenar la conexión: si el cliente baja rápido, el navegador pide primero la que está mirando.
+  function seguir(n){
+    var f=fotos[n];
+    if(!f)return;
+    if(f.complete&&f.naturalWidth)return seguir(n+1);
+    var listo=function(){seguir(n+1)};
+    f.addEventListener('load',listo,{once:true});
+    f.addEventListener('error',listo,{once:true});
+    f.loading='eager';
+  }
+  seguir(0);
+})();
+</script>
+</body>
+</html>
