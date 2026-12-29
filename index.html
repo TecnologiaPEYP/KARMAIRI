@@ -208,10 +208,10 @@ html[lang="en"] .titulo em{font-size:36px}
   <div class="selector-caja">
     <button class="selector-cerrar" type="button" id="cerrarMenu" aria-label="Cerrar">×</button>
     <div class="selector-titulo" id="selectorTitulo" data-t="pregunta">¿Qué menú deseas ver?</div>
-    <a class="boton" id="menuDia" href="menus/dia-es.pdf" target="_blank" rel="noopener noreferrer">
+    <a class="boton" id="menuDia" href="menus/dia-es.pdf?v=20261229" target="_blank" rel="noopener noreferrer">
       <b data-t="dia">Menú de día</b> <span>→</span>
     </a>
-    <a class="boton" id="menuNoche" href="menus/noche-es.pdf" target="_blank" rel="noopener noreferrer">
+    <a class="boton" id="menuNoche" href="menus/noche-es.pdf?v=20261229" target="_blank" rel="noopener noreferrer">
       <b data-t="noche">Menú de noche</b> <span>→</span>
     </a>
   </div>
@@ -234,6 +234,8 @@ html[lang="en"] .titulo em{font-size:36px}
   // Noche Buena: del 24/12 hasta las 3:00 a. m. del 25/12 (hora de Colombia) el menú de noche es el especial de Navidad (solo en español).
   var co=new Date(Date.now()-5*3600*1000);
   var esNavidad=co.getUTCMonth()===11&&(co.getUTCDate()===24||(co.getUTCDate()===25&&co.getUTCHours()<3));
+  // Versión de los PDF: cambiarla al actualizar un menú obliga a los celulares y tablets a bajar el nuevo.
+  var version='?v=20261229';
   var idioma='es';
   try{idioma=localStorage.getItem('karmairi_idioma')||''}catch(e){}
   if(!textos[idioma])idioma=/^es/i.test(navigator.language||'es')?'es':'en';
@@ -248,8 +250,8 @@ html[lang="en"] .titulo em{font-size:36px}
       el.setAttribute('aria-pressed',activo);
     });
     document.getElementById('cerrarMenu').setAttribute('aria-label',t.cerrar);
-    document.getElementById('menuDia').href='menus/dia-'+idioma+'.pdf';
-    document.getElementById('menuNoche').href=esNavidad?'menus/navidad-es.pdf':'menus/noche-'+idioma+'.pdf';
+    document.getElementById('menuDia').href='menus/dia-'+idioma+'.pdf'+version;
+    document.getElementById('menuNoche').href=(esNavidad?'menus/navidad-es.pdf':'menus/noche-'+idioma+'.pdf')+version;
     if(esNavidad)document.querySelector('#menuNoche b').textContent=t.navidad;
     try{localStorage.setItem('karmairi_idioma',idioma)}catch(e){}
   }
