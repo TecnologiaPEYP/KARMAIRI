@@ -11,7 +11,7 @@ from pathlib import Path
 import pymupdf
 from PIL import Image
 
-MENUS = ['dia-es', 'dia-en', 'noche-es', 'noche-en']
+MENUS = ['dia-es', 'dia-en', 'noche-es', 'noche-en', 'san-silvestre-es']
 raiz = Path(__file__).resolve().parent.parent / 'menus'
 for nombre in sys.argv[1:] or MENUS:
     carpeta = raiz / 'paginas' / nombre

@@ -25,12 +25,13 @@ footer{padding:22px;text-align:center;font-size:15px}
 // @author Luis Abel Herrera Arrieta - Área de Tecnología e IA, PEYP
 (function(){
   var version='?v=20261229c';
-  var menus={'dia-es':29,'dia-en':29,'noche-es':28,'noche-en':28};
+  var menus={'dia-es':29,'dia-en':29,'noche-es':28,'noche-en':28,'san-silvestre-es':15};
   var menu=new URLSearchParams(location.search).get('m');
   if(!Object.prototype.hasOwnProperty.call(menus,menu))menu='dia-es';
   var ingles=/-en$/.test(menu);
   document.documentElement.lang=ingles?'en':'es';
   document.title='KarMaiRí · '+(ingles?(menu==='dia-en'?'Day menu':'Night menu'):(menu==='dia-es'?'Menú de día':'Menú de noche'));
+  if(menu==='san-silvestre-es')document.title='KarMaiRí · Cena de San Silvestre';
   document.getElementById('volver').textContent=ingles?'← Back':'← Volver';
   var pdf=document.getElementById('pdf');
   pdf.textContent=ingles?'Open as PDF':'Abrir en PDF';
