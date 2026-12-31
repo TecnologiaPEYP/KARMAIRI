@@ -269,7 +269,7 @@ html[lang="en"] .titulo em{font-size:36px}
   var precargados={};
   function precargar(){
     ['dia-'+idioma,'noche-'+idioma].concat(esSilvestre?['san-silvestre-es']:[]).forEach(function(m){
-      var url='menus/paginas/'+m+'/01.webp'+version;
+      var url='menus/paginas/'+m+'/01.webp'+(m==='san-silvestre-es'?'?v=20261231b':version);
       if(precargados[url])return;
       precargados[url]=new Image();
       precargados[url].src=url;

@@ -9,6 +9,10 @@
 body{margin:0;background:#2b1712;font-family:Georgia,'Times New Roman',serif;color:#f3e7cf}
 #paginas{max-width:900px;margin:0 auto}
 #paginas img{display:block;width:100%;height:auto;aspect-ratio:1275/1650;background:#4a2a21}
+/* Cena de San Silvestre: cada hoja cabe en la pantalla (tablet y computador) y va separada de la siguiente */
+.hojas #paginas{max-width:min(900px,max(600px,calc((100vh - 48px)*.7727)));padding:12px 0}
+.hojas #paginas img{margin-bottom:24px;border-radius:6px;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+@media(max-width:640px){.hojas #paginas{padding:0}.hojas #paginas img{margin-bottom:14px;border-radius:0}}
 nav{position:fixed;left:12px;top:12px;z-index:2}
 a{color:#f3e7cf}
 nav a{display:block;padding:10px 16px;border-radius:999px;background:rgba(43,23,18,.82);text-decoration:none;font-size:15px}
@@ -31,6 +35,7 @@ footer{padding:22px;text-align:center;font-size:15px}
   var ingles=/-en$/.test(menu);
   document.documentElement.lang=ingles?'en':'es';
   document.title='KarMaiRí · '+(ingles?(menu==='dia-en'?'Day menu':'Night menu'):(menu==='dia-es'?'Menú de día':'Menú de noche'));
+  if(menu==='san-silvestre-es'){version='?v=20261231b';document.body.className='hojas'}
   if(menu==='san-silvestre-es')document.title='KarMaiRí · Cena de San Silvestre';
   document.getElementById('volver').textContent=ingles?'← Back':'← Volver';
   var pdf=document.getElementById('pdf');

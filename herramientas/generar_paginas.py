@@ -21,7 +21,7 @@ for nombre in sys.argv[1:] or MENUS:
     doc = pymupdf.open(raiz / f'{nombre}.pdf')
     total = 0
     for i, pagina in enumerate(doc, 1):
-        p = pagina.get_pixmap(dpi=150)
+        p = pagina.get_pixmap(dpi=210 if nombre == 'san-silvestre-es' else 150)
         destino = carpeta / f'{i:02d}.webp'
         Image.frombytes('RGB', (p.width, p.height), p.samples).save(destino, 'WEBP', quality=78, method=4)
         total += destino.stat().st_size
